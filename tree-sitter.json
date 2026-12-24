@@ -2,21 +2,18 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "tree_sitter_vb_dotnet",
-      "camelcase": "TreeSitterVbDotnet",
-      "title": "TreeSitterVbDotnet",
-      "scope": "source.tree_sitter_vb_dotnet",
-      "file-types": [
-        "tree_sitter_vb_dotnet"
-      ],
-      "injection-regex": "^tree_sitter_vb_dotnet$",
-      "class-name": "TreeSitterVbDotnet"
+      "name": "vb_dotnet",
+      "camelcase": "VbDotnet",
+      "scope": "source.vb_dotnet",
+      "path": ".",
+      "file-types": ["vb"],
+      "injection-regex": "^(vb|vbnet|vb_dotnet)$"
     }
   ],
   "metadata": {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "license": "MIT",
-    "description": "Tree sitter grammar for VB.NET",
+    "description": "VB.NET grammar for tree-sitter",
     "authors": [
       {
         "name": "CodeAnt AI",
@@ -24,16 +21,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/repowise-dev/tree-sitter-vb-dotnet"
+      "repository": "https://github.com/grammar-grove/tree-sitter-vb-dotnet"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }

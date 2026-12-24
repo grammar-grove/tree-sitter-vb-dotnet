@@ -242,3 +242,75 @@ End Module
       (method_declaration
         name: (identifier)
         parameters: (parameter_list)))))
+
+==================
+Apostrophe on a continuation line of a multi-line string
+==================
+
+Class A
+    Sub M()
+        Dim s = "
+        getElementById('abc'); REM not a comment
+        return ""x"";"
+    End Sub
+
+    Sub N()
+    End Sub
+End Class
+
+---
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal))))))
+      (blank_line)
+      (method_declaration
+        (identifier)
+        (parameter_list)))))
+
+==================
+Apostrophe on a continuation line of a multi-line interpolated string
+==================
+
+Class A
+    Sub M()
+        Dim s = $"a {x}
+        'still text' {y}
+        'more'"
+    End Sub
+End Class
+
+---
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal
+                  (interpolated_string_literal
+                    (interpolation
+                      (expression
+                        (identifier)))
+                    (interpolation
+                      (expression
+                        (identifier)))))))))))))

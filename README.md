@@ -1,50 +1,38 @@
-# tree‑sitter‑vb‑dotnet
+# tree-sitter-vb-dotnet
 
-[![npm version](https://img.shields.io/npm/v/tree-sitter-vb-dotnet.svg)](https://www.npmjs.com/package/tree-sitter-vb-dotnet)
-[![license](https://img.shields.io/github/license/CodeAnt-AI/tree-sitter-vb-dotnet)](LICENSE)
+[![CI](https://github.com/grammar-grove/tree-sitter-vb-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-vb-dotnet/actions/workflows/ci.yml)
 
-> **Tree‑sitter grammar for Visual Basic .NET (VB.NET)** – incremental parsing for editors, code‑intel, refactoring tools and static‑analysis pipelines.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for VB.NET, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
----
+## Origin
 
-## Status
+Forked from [repowise-dev/tree-sitter-vb-dotnet](https://github.com/repowise-dev/tree-sitter-vb-dotnet), a fork of
+[CodeAnt-AI/tree-sitter-vb-dotnet](https://github.com/CodeAnt-AI/tree-sitter-vb-dotnet), and detached from its fork
+network. Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the
+last synced commit.
 
-| Feature | Support |
-|---------|---------|
-| Modules / Classes / Structures / Interfaces | ✅ |
-| Subs & Functions (incl. overloads, generics) | ✅ |
-| Properties (auto / get‑set) | ✅ |
-| Events & Delegates | ✅ |
-| Control‑flow (`If…Else`, `Select Case`, loops, `Try…Catch`) | ✅ |
-| LINQ / XML literals | ⚠️ *planned* |
-| Preprocessor directives | ⚠️ parses as trivia only |
-| Error recovery | ⚠️ basic |
+## Use
 
-The grammar aims to cover **VB 16.9 / .NET 5** syntax.  
-Bug reports / PRs are very welcome!
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
----
+## Develop
 
-## Installation
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-```bash
-npm install tree-sitter tree-sitter-vb-dotnet   # parser + runtime
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-## Python package
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-```bash
-pip install tree-sitter-vb-dotnet
-```
+## License
 
-```python
-import tree_sitter
-import tree_sitter_vb_dotnet
-
-language = tree_sitter.Language(tree_sitter_vb_dotnet.language())
-```
-
-This fork of [rrangraj/tree-sitter-vb-dotnet](https://github.com/rrangraj/tree-sitter-vb-dotnet)
-carries the binding fix and the real-world VB.NET grammar fixes contributed by
-[@sloemo01](https://github.com/sloemo01), and renames the Python module from the
-generator's doubled `tree_sitter_tree_sitter_vb_dotnet` to `tree_sitter_vb_dotnet`.
+[MIT](LICENSE), with the upstream authors' copyright retained.
