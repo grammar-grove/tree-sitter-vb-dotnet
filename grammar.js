@@ -51,6 +51,8 @@ module.exports = grammar({
     [$.constructor_declaration],
     [$.method_declaration],
     [$.left_hand_side, $.expression],
+    // `Yield (x)` yields, `Yield(x) = 1` assigns.
+    [$.yield_statement, $.expression],
     [$.label_statement, $.expression],
     [$.event_declaration],
     [$.if_statement],
@@ -847,6 +849,10 @@ module.exports = grammar({
     left_hand_side: ($) =>
       choice(
         $.identifier,
+        // Keywords that are not reserved, so a variable may carry the name.
+        alias(kw("From"), $.identifier),
+        alias(kw("Aggregate"), $.identifier),
+        alias(kw("Yield"), $.identifier),
         $.member_access,
         $.with_member_access,
         $.element_access,
@@ -1190,7 +1196,7 @@ module.exports = grammar({
     // `End` on its own line. The newline belongs to the token, which keeps it
     // apart from the `End If` or `End Sub` that closes a block.
     end_statement: ($) => token(seq(ci("End"), /[ \t]*\r?\n/)),
-    yield_statement: ($) => seq(kw("Yield"), $.expression, $._terminator),
+    yield_statement: ($) => prec.dynamic(1, seq(kw("Yield"), $.expression, $._terminator)),
     // `On Error GoTo 0` / `On Error Resume Next`
     on_error_statement: ($) =>
       seq(
@@ -1212,6 +1218,7 @@ module.exports = grammar({
         // `From` starts a query only before a range variable.
         alias(kw("From"), $.identifier),
         alias(kw("Aggregate"), $.identifier),
+        alias(kw("Yield"), $.identifier),
         $.parenthesized_expression,
         $.tuple_expression,
         $.member_access,

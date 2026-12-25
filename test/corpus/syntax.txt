@@ -653,3 +653,60 @@ End Class
                       (invocation
                         (identifier)
                         (type_argument_list)))))))))))))
+
+================================================================================
+Unreserved keywords as assigned names
+================================================================================
+
+Class C
+    Sub S()
+        Yield = 1
+        Yield += 2
+        Aggregate = 3
+        From = 4
+        Yield x
+    End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (literal
+                (integer_literal)))))
+        (statement
+          (compound_assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (literal
+                (integer_literal)))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (literal
+                (integer_literal)))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (literal
+                (integer_literal)))))
+        (statement
+          (yield_statement
+            (expression
+              (identifier))))))))
