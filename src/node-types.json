@@ -77,11 +77,19 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "nullable_type",
+          "named": true
+        },
+        {
+          "type": "tuple_type",
           "named": true
         }
       ]
@@ -168,6 +176,16 @@
     "type": "as_clause",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_block",
+            "named": true
+          }
+        ]
+      },
       "type": {
         "multiple": false,
         "required": true,
@@ -517,7 +535,7 @@
         ]
       },
       "inherits": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -552,6 +570,10 @@
       "required": false,
       "types": [
         {
+          "type": "attribute_block",
+          "named": true
+        },
+        {
           "type": "blank_line",
           "named": true
         },
@@ -565,6 +587,10 @@
         },
         {
           "type": "constructor_declaration",
+          "named": true
+        },
+        {
+          "type": "declare_declaration",
           "named": true
         },
         {
@@ -691,7 +717,7 @@
     "named": true,
     "fields": {
       "attributes": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -747,7 +773,7 @@
     "named": true,
     "fields": {
       "attributes": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -792,6 +818,92 @@
     "type": "continue_statement",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "declare_declaration",
+    "named": true,
+    "fields": {
+      "alias": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string_literal",
+            "named": true
+          }
+        ]
+      },
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_block",
+            "named": true
+          }
+        ]
+      },
+      "library": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_literal",
+            "named": true
+          }
+        ]
+      },
+      "modifiers": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "modifiers",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "return_attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_block",
+            "named": true
+          }
+        ]
+      },
+      "return_type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "delegate_declaration",
@@ -936,6 +1048,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "argument",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1018,7 +1140,15 @@
           "named": true
         },
         {
+          "type": "blank_line",
+          "named": true
+        },
+        {
           "type": "enum_member",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         }
       ]
@@ -1028,6 +1158,16 @@
     "type": "enum_member",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_block",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -1070,7 +1210,7 @@
     "named": true,
     "fields": {
       "attributes": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -1113,11 +1253,19 @@
           "named": true
         },
         {
+          "type": "blank_line",
+          "named": true
+        },
+        {
           "type": "implements_clause",
           "named": true
         },
         {
           "type": "parameter_list",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         },
         {
@@ -1197,6 +1345,10 @@
           "named": true
         },
         {
+          "type": "tuple_expression",
+          "named": true
+        },
+        {
           "type": "type_of_expression",
           "named": true
         },
@@ -1216,7 +1368,7 @@
     "named": true,
     "fields": {
       "attributes": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -1226,7 +1378,7 @@
         ]
       },
       "modifiers": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -1343,6 +1495,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
           }
         ]
       }
@@ -1393,6 +1549,16 @@
     "type": "get_accessor",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_block",
+            "named": true
+          }
+        ]
+      },
       "modifiers": {
         "multiple": false,
         "required": false,
@@ -1539,6 +1705,20 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "type_argument_list",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1560,6 +1740,24 @@
     "type": "inline_statement",
     "named": true,
     "fields": {
+      "array": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "invocation",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          }
+        ]
+      },
       "initializer": {
         "multiple": false,
         "required": false,
@@ -1637,6 +1835,10 @@
             "named": false
           },
           {
+            "type": "\\=",
+            "named": false
+          },
+          {
             "type": "^=",
             "named": false
           }
@@ -1680,6 +1882,14 @@
         {
           "type": "identifier",
           "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "re_dim_clause",
+          "named": true
         }
       ]
     }
@@ -1704,7 +1914,7 @@
     "named": true,
     "fields": {
       "inherits": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -1739,6 +1949,10 @@
       "required": false,
       "types": [
         {
+          "type": "attribute_block",
+          "named": true
+        },
+        {
           "type": "blank_line",
           "named": true
         },
@@ -1752,6 +1966,10 @@
         },
         {
           "type": "constructor_declaration",
+          "named": true
+        },
+        {
+          "type": "declare_declaration",
           "named": true
         },
         {
@@ -1923,6 +2141,10 @@
           "named": true
         },
         {
+          "type": "inline_statement",
+          "named": true
+        },
+        {
           "type": "lambda_parameter",
           "named": true
         },
@@ -1949,9 +2171,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "array_rank_specifier",
+          "named": true
+        },
         {
           "type": "as_clause",
           "named": true
@@ -2082,7 +2308,7 @@
     "named": true,
     "fields": {
       "attributes": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2117,6 +2343,16 @@
         "types": [
           {
             "type": "parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "return_attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_block",
             "named": true
           }
         ]
@@ -2200,6 +2436,10 @@
       "required": false,
       "types": [
         {
+          "type": "attribute_block",
+          "named": true
+        },
+        {
           "type": "blank_line",
           "named": true
         },
@@ -2213,6 +2453,10 @@
         },
         {
           "type": "constructor_declaration",
+          "named": true
+        },
+        {
+          "type": "declare_declaration",
           "named": true
         },
         {
@@ -2347,11 +2591,30 @@
           "named": true
         },
         {
+          "type": "array_rank_specifier",
+          "named": true
+        },
+        {
           "type": "object_initializers",
           "named": true
         },
         {
           "type": "with_initializer",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "nullable_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
           "named": true
         }
       ]
@@ -2415,7 +2678,7 @@
     "named": true,
     "fields": {
       "attributes": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2612,7 +2875,7 @@
     "named": true,
     "fields": {
       "attributes": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2671,11 +2934,19 @@
           "named": true
         },
         {
+          "type": "blank_line",
+          "named": true
+        },
+        {
           "type": "get_accessor",
           "named": true
         },
         {
           "type": "implements_clause",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         },
         {
@@ -2690,7 +2961,7 @@
     "named": true,
     "fields": {
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2723,6 +2994,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
         {
           "type": "query_clause",
           "named": true
@@ -2869,6 +3144,18 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "invocation",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "with_member_access",
+            "named": true
           }
         ]
       }
@@ -2981,11 +3268,19 @@
       "required": false,
       "types": [
         {
+          "type": "blank_line",
+          "named": true
+        },
+        {
           "type": "case_block",
           "named": true
         },
         {
           "type": "case_else_block",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         }
       ]
@@ -2995,6 +3290,16 @@
     "type": "set_accessor",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_block",
+            "named": true
+          }
+        ]
+      },
       "modifiers": {
         "multiple": false,
         "required": false,
@@ -3112,6 +3417,10 @@
           "named": true
         },
         {
+          "type": "end_statement",
+          "named": true
+        },
+        {
           "type": "erase_statement",
           "named": true
         },
@@ -3194,6 +3503,10 @@
         {
           "type": "with_statement",
           "named": true
+        },
+        {
+          "type": "yield_statement",
+          "named": true
         }
       ]
     }
@@ -3223,7 +3536,7 @@
     "named": true,
     "fields": {
       "implements": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -3258,6 +3571,10 @@
       "required": false,
       "types": [
         {
+          "type": "attribute_block",
+          "named": true
+        },
+        {
           "type": "blank_line",
           "named": true
         },
@@ -3271,6 +3588,10 @@
         },
         {
           "type": "constructor_declaration",
+          "named": true
+        },
+        {
+          "type": "declare_declaration",
           "named": true
         },
         {
@@ -3451,6 +3772,25 @@
     }
   },
   {
+    "type": "tuple_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "argument",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "tuple_type",
     "named": true,
     "fields": {},
@@ -3514,7 +3854,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "type",
@@ -3699,7 +4039,7 @@
     "named": true,
     "fields": {
       "resource": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -3709,7 +4049,7 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -3862,6 +4202,21 @@
     }
   },
   {
+    "type": "yield_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "\"",
     "named": false
   },
@@ -3934,6 +4289,10 @@
     "named": false
   },
   {
+    "type": ":=",
+    "named": false
+  },
+  {
     "type": "<",
     "named": false
   },
@@ -3978,6 +4337,10 @@
     "named": false
   },
   {
+    "type": "?(",
+    "named": false
+  },
+  {
     "type": "\\",
     "named": false
   },
@@ -4008,6 +4371,10 @@
   },
   {
     "type": "date_literal",
+    "named": true
+  },
+  {
+    "type": "end_statement",
     "named": true
   },
   {

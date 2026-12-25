@@ -12,6 +12,15 @@ Forked from [repowise-dev/tree-sitter-vb-dotnet](https://github.com/repowise-dev
 network. Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the
 last synced commit.
 
+## Limitations
+
+- XML literals (`Dim x = <a/>`) are not parsed: matching their tags needs a scanner, which the grammar does not have.
+- `#If`/`#Else` that splits a construct (two alternative `Class` headers sharing one `End Class`) is not parsed, since
+  directives are read as statements without evaluating them.
+- A bare `End` statement is only recognised when nothing but spaces follows it on the line.
+- Keywords used as identifiers are accepted only for `From` and `Aggregate`; `Async`, `Iterator` and other contextual
+  keywords cannot name a member without `[brackets]`.
+
 ## Use
 
 This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which

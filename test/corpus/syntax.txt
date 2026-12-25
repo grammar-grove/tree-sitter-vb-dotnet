@@ -1,0 +1,655 @@
+================================================================================
+Assignment to a member or element is not a comparison
+================================================================================
+
+Class A
+  Sub M()
+    a.b = c
+    x(0) = 1
+    If y Then z = 2
+    f(Sub(v) v.Done = True)
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (member_access
+                (expression
+                  (identifier))
+                (identifier)))
+            (expression
+              (identifier))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (invocation
+                (identifier)
+                (argument_list
+                  (argument
+                    (expression
+                      (literal
+                        (integer_literal)))))))
+            (expression
+              (literal
+                (integer_literal)))))
+        (statement
+          (if_statement
+            (expression
+              (identifier))
+            (inline_statements
+              (inline_statement
+                (left_hand_side
+                  (identifier))
+                (expression
+                  (literal
+                    (integer_literal)))))))
+        (statement
+          (empty_statement))
+        (statement
+          (call_statement
+            (expression
+              (invocation
+                (identifier)
+                (argument_list
+                  (argument
+                    (expression
+                      (lambda_expression
+                        (lambda_parameter
+                          (identifier))
+                        (inline_statement
+                          (left_hand_side
+                            (member_access
+                              (expression
+                                (identifier))
+                              (identifier)))
+                          (expression
+                            (literal
+                              (boolean_literal))))))))))))))))
+
+================================================================================
+Operator precedence
+================================================================================
+
+Class A
+  Sub M()
+    x = -y ^ 2
+    x = Not a = b
+    x = a OrElse b AndAlso c
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (unary_expression
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (literal
+                        (integer_literal)))))))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (unary_expression
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (identifier))))))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (identifier))))))))))))
+
+================================================================================
+Named arguments on a generic call
+================================================================================
+
+Class A
+  Sub M()
+    p = Register(Of Integer)("a", mode:=Two)
+    AddHandler e, h
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (invocation
+                (identifier)
+                (type_argument_list
+                  (type
+                    (primitive_type)))
+                (argument_list
+                  (argument
+                    (expression
+                      (literal
+                        (string_literal))))
+                  (argument
+                    (identifier)
+                    (expression
+                      (identifier))))))))
+        (statement
+          (add_handler_statement
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))))
+
+================================================================================
+Tuples
+================================================================================
+
+Class A
+  Function M() As (Integer, Name As String)
+    Return (1, "a")
+  End Function
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (type
+          (tuple_type
+            (tuple_element
+              (type
+                (primitive_type)))
+            (tuple_element
+              (identifier)
+              (type
+                (primitive_type)))))
+        (statement
+          (return_statement
+            (expression
+              (tuple_expression
+                (expression
+                  (literal
+                    (integer_literal)))
+                (expression
+                  (literal
+                    (string_literal)))))))))))
+
+================================================================================
+Nested types with attributes and enum members with comments
+================================================================================
+
+Class A
+  <Flags>
+  Private Enum E
+    ' first
+
+    <Obsolete> B = 1
+  End Enum
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (attribute_block
+        (attribute
+          (identifier)))
+      (enum_block
+        (modifiers
+          (modifier))
+        (identifier)
+        (comment)
+        (blank_line)
+        (blank_line)
+        (enum_member
+          (attribute_block
+            (attribute
+              (identifier)))
+          (identifier)
+          (expression
+            (literal
+              (integer_literal))))))))
+
+================================================================================
+Declare statement
+================================================================================
+
+Module N
+  Private Declare Auto Function F Lib "k.dll" Alias "G" (ByRef x As Integer) As Boolean
+End Module
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (module_block
+      (identifier)
+      (declare_declaration
+        (modifiers
+          (modifier))
+        (identifier)
+        (string_literal)
+        (string_literal)
+        (parameter_list
+          (parameter
+            (identifier)
+            (as_clause
+              (type
+                (primitive_type)))))
+        (type
+          (primitive_type))))))
+
+================================================================================
+Jagged arrays, digit separators and nullable casts
+================================================================================
+
+Class A
+  Sub M()
+    Dim a As Byte()() = New Byte(3)() {}
+    x = 1_000_000 + &HFF_FF + &B1010
+    y = CType(Nothing, Double?)
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (as_clause
+              (type
+                (array_type
+                  (primitive_type)
+                  (array_rank_specifier)
+                  (array_rank_specifier))))
+            (expression
+              (new_expression
+                (type
+                  (primitive_type))
+                (argument_list
+                  (argument
+                    (expression
+                      (literal
+                        (integer_literal)))))
+                (array_rank_specifier)
+                (object_initializers)))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (binary_expression
+                (expression
+                  (binary_expression
+                    (expression
+                      (literal
+                        (integer_literal)))
+                    (expression
+                      (literal
+                        (integer_literal)))))
+                (expression
+                  (literal
+                    (integer_literal)))))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (invocation
+                (identifier)
+                (argument_list
+                  (argument
+                    (expression
+                      (literal)))
+                  (argument
+                    (nullable_type
+                      (expression
+                        (identifier)))))))))))))
+
+================================================================================
+Comments inside a bracketed list
+================================================================================
+
+Class A
+  Sub M()
+    f(a, ' first
+      ' second
+      b)
+    x = {1, ' one
+      2 ' two
+    }
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (call_statement
+            (expression
+              (invocation
+                (identifier)
+                (argument_list
+                  (argument
+                    (expression
+                      (identifier)))
+                  (comment)
+                  (comment)
+                  (argument
+                    (expression
+                      (identifier))))))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (array_literal
+                (expression
+                  (literal
+                    (integer_literal)))
+                (comment)
+                (expression
+                  (literal
+                    (integer_literal)))
+                (comment)))))))))
+
+================================================================================
+Query keywords as names and query lists
+================================================================================
+
+Class A
+  Sub M()
+    x = from.Length
+    y = From a In b, c In a.d Where c Order By c.e Descending, a Select a, c
+    z = Aggregate i In b Into Max(i)
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (member_access
+                (expression
+                  (identifier))
+                (identifier)))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (query_expression
+                (query_range
+                  (identifier)
+                  (expression
+                    (identifier)))
+                (query_range
+                  (identifier)
+                  (expression
+                    (member_access
+                      (expression
+                        (identifier))
+                      (identifier))))
+                (query_clause
+                  (expression
+                    (identifier)))
+                (query_clause
+                  (expression
+                    (member_access
+                      (expression
+                        (identifier))
+                      (identifier)))
+                  (expression
+                    (identifier)))
+                (query_clause
+                  (expression
+                    (identifier))
+                  (expression
+                    (identifier)))))))
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (query_expression
+                (query_range
+                  (identifier)
+                  (expression
+                    (identifier)))
+                (expression
+                  (invocation
+                    (identifier)
+                    (argument_list
+                      (argument
+                        (expression
+                          (identifier))))))))))))))
+
+================================================================================
+Using without As, Static, Yield, End and omitted Then
+================================================================================
+
+Class A
+  Sub M()
+    Using a = f.Open(), b = g()
+    End Using
+    Static n As Integer
+    Yield n
+    If n > 0
+      End
+    End If
+    Select n
+    End Select
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (using_statement
+            (identifier)
+            (expression
+              (invocation
+                (member_access
+                  (expression
+                    (identifier))
+                  (identifier))
+                (argument_list)))
+            (identifier)
+            (expression
+              (invocation
+                (identifier)
+                (argument_list)))))
+        (statement
+          (dim_statement
+            (identifier)
+            (as_clause
+              (type
+                (primitive_type)))))
+        (statement
+          (yield_statement
+            (expression
+              (identifier))))
+        (statement
+          (if_statement
+            (expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (literal
+                    (integer_literal)))))
+            (statement
+              (end_statement))))
+        (statement
+          (select_case_statement
+            (expression
+              (identifier))))))))
+
+================================================================================
+Number followed by a member access
+================================================================================
+
+Class A
+  Sub M()
+    s = 0.ToString()
+  End Sub
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (assignment_statement
+            (left_hand_side
+              (identifier))
+            (expression
+              (invocation
+                (member_access
+                  (expression
+                    (literal
+                      (integer_literal)))
+                  (identifier))
+                (argument_list)))))))))
+
+================================================================================
+Unbound and multi-line generics
+================================================================================
+
+Class A
+  Inherits B(
+      Of C)
+  Function M() As Type
+    Return GetType(Dictionary(Of ,))
+  End Function
+End Class
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (inherits_clause
+        (type
+          (generic_type
+            (namespace_name
+              (identifier))
+            (type_argument_list
+              (type
+                (namespace_name
+                  (identifier)))))))
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (type
+          (namespace_name
+            (identifier)))
+        (statement
+          (return_statement
+            (expression
+              (invocation
+                (identifier)
+                (argument_list
+                  (argument
+                    (expression
+                      (invocation
+                        (identifier)
+                        (type_argument_list)))))))))))))

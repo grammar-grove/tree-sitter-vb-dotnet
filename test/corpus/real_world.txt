@@ -119,16 +119,15 @@ End Class
           (dim_statement
             name: (identifier)
             initializer: (expression
-              (element_access
-                object: (expression
-                  (invocation
-                    target: (member_access
-                      object: (expression
-                        (identifier))
-                      member: (identifier))
-                    type_arguments: (type_argument_list
-                      (type
-                        (primitive_type)))))))))))))
+              (invocation
+                target: (member_access
+                  object: (expression
+                    (identifier))
+                  member: (identifier))
+                type_arguments: (type_argument_list
+                  (type
+                    (primitive_type)))
+                arguments: (argument_list)))))))))
 
 ==================
 Handles clause
@@ -386,7 +385,10 @@ End Module
             (expression
               (literal
                 (string_literal
-                  (interpolated_string_literal (interpolation (expression (identifier)))))))))))))
+                  (interpolated_string_literal
+                    (interpolation
+                      (expression
+                        (identifier)))))))))))))
 
 ================================================================================
 Escaped braces are literal text
@@ -438,7 +440,10 @@ End Module
             (expression
               (literal
                 (string_literal
-                  (interpolated_string_literal (interpolation (expression (identifier)))))))))))))
+                  (interpolated_string_literal
+                    (interpolation
+                      (expression
+                        (identifier)))))))))))))
 
 ================================================================================
 Format specifier with escaped braces and quotes
@@ -464,7 +469,13 @@ End Module
             (expression
               (literal
                 (string_literal
-                  (interpolated_string_literal (interpolation (expression (identifier))) (interpolation (expression (identifier)))))))))))))
+                  (interpolated_string_literal
+                    (interpolation
+                      (expression
+                        (identifier)))
+                    (interpolation
+                      (expression
+                        (identifier)))))))))))))
 
 ================================================================================
 Format specifier starting with an apostrophe
@@ -490,7 +501,10 @@ End Module
             (expression
               (literal
                 (string_literal
-                  (interpolated_string_literal (interpolation (expression (identifier)))))))))))))
+                  (interpolated_string_literal
+                    (interpolation
+                      (expression
+                        (identifier)))))))))))))
 
 ================================================================================
 Empty format specifier
@@ -504,6 +518,8 @@ End Module
 
 ---
 
+
+
 ================================================================================
 Lone open brace in a format specifier
 :error
@@ -516,6 +532,8 @@ End Module
 
 ---
 
+
+
 ================================================================================
 Lone close brace in interpolated string text
 :error
@@ -527,3 +545,5 @@ Module M
 End Module
 
 ---
+
+
