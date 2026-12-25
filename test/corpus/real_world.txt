@@ -314,3 +314,50 @@ End Class
                     (interpolation
                       (expression
                         (identifier)))))))))))))
+
+==================
+Interpolation with alignment and format
+==================
+
+Class A
+    Sub M()
+        Dim s = $"{x,5:N2} {y, -3} {z,Width}"
+    End Sub
+End Class
+
+---
+
+(source_file
+  (blank_line)
+  (type_declaration
+    (class_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal
+                  (interpolated_string_literal
+                    (interpolation
+                      (expression
+                        (identifier))
+                      (expression
+                        (literal
+                          (integer_literal))))
+                    (interpolation
+                      (expression
+                        (identifier))
+                      (expression
+                        (unary_expression
+                          (expression
+                            (literal
+                              (integer_literal))))))
+                    (interpolation
+                      (expression
+                        (identifier))
+                      (expression
+                        (identifier)))))))))))))

@@ -1360,6 +1360,7 @@ module.exports = grammar({
       seq(
         "{",
         $.expression,
+        optional(seq(",", $.expression)), // alignment
         optional(seq(":", /[^}]+/)), // format specifier
         "}",
       ),
