@@ -361,3 +361,169 @@ End Class
                         (identifier))
                       (expression
                         (identifier)))))))))))))
+
+================================================================================
+Escaped braces after an interpolation
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"{x} {{"
+    End Sub
+End Module
+
+---
+
+(source_file
+  (type_declaration
+    (module_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal
+                  (interpolated_string_literal (interpolation (expression (identifier)))))))))))))
+
+================================================================================
+Escaped braces are literal text
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"{{x}} }}{{"
+    End Sub
+End Module
+
+---
+
+(source_file
+  (type_declaration
+    (module_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal
+                  (interpolated_string_literal))))))))))
+
+================================================================================
+Escaped braces around an interpolation
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"{{{x}}}"
+    End Sub
+End Module
+
+---
+
+(source_file
+  (type_declaration
+    (module_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal
+                  (interpolated_string_literal (interpolation (expression (identifier)))))))))))))
+
+================================================================================
+Format specifier with escaped braces and quotes
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"{x:{{N}}}{y: ""d""}"
+    End Sub
+End Module
+
+---
+
+(source_file
+  (type_declaration
+    (module_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal
+                  (interpolated_string_literal (interpolation (expression (identifier))) (interpolation (expression (identifier)))))))))))))
+
+================================================================================
+Format specifier starting with an apostrophe
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"{d:'at' HH}"
+    End Sub
+End Module
+
+---
+
+(source_file
+  (type_declaration
+    (module_block
+      (identifier)
+      (method_declaration
+        (identifier)
+        (parameter_list)
+        (statement
+          (dim_statement
+            (identifier)
+            (expression
+              (literal
+                (string_literal
+                  (interpolated_string_literal (interpolation (expression (identifier)))))))))))))
+
+================================================================================
+Empty format specifier
+:error
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"{x:}"
+    End Sub
+End Module
+
+---
+
+================================================================================
+Lone open brace in a format specifier
+:error
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"{x:{0}"
+    End Sub
+End Module
+
+---
+
+================================================================================
+Lone close brace in interpolated string text
+:error
+================================================================================
+Module M
+    Sub S()
+        Dim s = $"}"
+    End Sub
+End Module
+
+---

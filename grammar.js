@@ -1350,6 +1350,9 @@ module.exports = grammar({
             // comment that would swallow the rest of the line.
             token(prec(2, /[^"{}]+/)),
             /""/,
+            // Escaped braces are literal text, never an interpolation.
+            "{{",
+            "}}",
             $.interpolation,
           ),
         ),
@@ -1361,7 +1364,11 @@ module.exports = grammar({
         "{",
         $.expression,
         optional(seq(",", $.expression)), // alignment
-        optional(seq(":", /[^}]+/)), // format specifier
+        // Format specifier. It is non-empty, stays on one line and takes braces
+        // and quotes only doubled (Roslyn, ScanInterpolatedStringText). The
+        // escapes are separate tokens: inside one token with the text they let
+        // a leading apostrophe start a comment that runs past the `}`.
+        optional(seq(":", repeat1(choice(token(prec(2, /[^"{}\r\n]+/)), "{{", "}}", '""')))),
         "}",
       ),
 

@@ -10245,6 +10245,14 @@
                 "value": "\"\""
               },
               {
+                "type": "STRING",
+                "value": "{{"
+              },
+              {
+                "type": "STRING",
+                "value": "}}"
+              },
+              {
                 "type": "SYMBOL",
                 "name": "interpolation"
               }
@@ -10300,8 +10308,35 @@
                   "value": ":"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "[^}]+"
+                  "type": "REPEAT1",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "TOKEN",
+                        "content": {
+                          "type": "PREC",
+                          "value": 2,
+                          "content": {
+                            "type": "PATTERN",
+                            "value": "[^\"{}\\r\\n]+"
+                          }
+                        }
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "{{"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "}}"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "\"\""
+                      }
+                    ]
+                  }
                 }
               ]
             },
